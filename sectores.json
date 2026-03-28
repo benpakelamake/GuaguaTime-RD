@@ -1,0 +1,21 @@
+[
+  { "id": "colonial",       "nombre": "Zona Colonial",        "x": 290, "y": 240 },
+  { "id": "gazcue",         "nombre": "Gazcue",               "x": 248, "y": 208 },
+  { "id": "independencia",  "nombre": "Av. Independencia",    "x": 213, "y": 218 },
+  { "id": "villa_consuelo", "nombre": "Villa Consuelo",       "x": 210, "y": 238 },
+  { "id": "bella_vista",    "nombre": "Bella Vista",          "x": 186, "y": 243 },
+  { "id": "naco",           "nombre": "Naco",                 "x": 168, "y": 178 },
+  { "id": "piantini",       "nombre": "Piantini",             "x": 142, "y": 194 },
+  { "id": "arroyo_hondo",   "nombre": "Arroyo Hondo",         "x": 118, "y": 165 },
+  { "id": "cristo_rey",     "nombre": "Cristo Rey",           "x": 120, "y": 220 },
+  { "id": "herrera",        "nombre": "Herrera",              "x":  82, "y": 188 },
+  { "id": "km9",            "nombre": "KM 9 / Autopista",     "x": 100, "y": 148 },
+  { "id": "villa_mella",    "nombre": "Villa Mella",          "x": 148, "y":  96 },
+  { "id": "sabana_perdida", "nombre": "Sabana Perdida",       "x": 248, "y": 112 },
+  { "id": "av_duarte",      "nombre": "Av. Duarte / Mercado", "x": 232, "y": 252 },
+  { "id": "ozama",          "nombre": "Ozama / V. Duarte",    "x": 310, "y": 198 },
+  { "id": "los_mina",       "nombre": "Los Mina",             "x": 354, "y": 172 },
+  { "id": "san_isidro",     "nombre": "San Isidro",           "x": 402, "y": 192 },
+  { "id": "ensanche_la_fe", "nombre": "La Fe",                "x": 354, "y": 218 },
+  { "id": "boca_chica",     "nombre": "Boca Chica",           "x": 430, "y": 260 }
+]

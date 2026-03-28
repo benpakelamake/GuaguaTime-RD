@@ -1,0 +1,23 @@
+{
+  "lluvia": {
+    "nombre":    "Lluvia",
+    "nombreEn":  "Rain",
+    "emoji":     "🌧️",
+    "tiempo_pct": 30,
+    "costo_extra": 0
+  },
+  "hora_pico": {
+    "nombre":    "Hora Pico",
+    "nombreEn":  "Rush Hour",
+    "emoji":     "🕐",
+    "tiempo_pct": 50,
+    "costo_extra": 10
+  },
+  "paro": {
+    "nombre":    "Paro/Huelga",
+    "nombreEn":  "Strike",
+    "emoji":     "🚫",
+    "tiempo_pct": 100,
+    "costo_extra": 50
+  }
+}

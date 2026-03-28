@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="GuaguaTime RD — Simulador de rutas y costos del transporte público dominicano">
+  <title>GuaguaTime RD 🚌</title>
+  <link rel="stylesheet" href="app.css">
+</head>
+<body>
+
+<!-- ======================================================== HEADER -->
+<header>
+  <div class="header__stripe"></div>
+  <div class="header__inner">
+    <div class="header__brand">
+      <div class="header__logo">🚌</div>
+      <div>
+        <div class="header__title" id="hd-title">GuaguaTime RD</div>
+        <div class="header__subtitle" id="hd-sub">Transporte Público Dominicano</div>
+      </div>
+    </div>
+    <div class="header__actions">
+      <button class="hbtn" id="lang-btn" title="Switch language" aria-label="Language toggle">EN</button>
+      <button class="hbtn" id="theme-btn" title="Modo oscuro" aria-label="Toggle dark mode">🌙</button>
+    </div>
+  </div>
+</header>
+
+<!-- ======================================================== ALERTS BAR -->
+<div class="alerts-bar">
+  <div class="alerts-bar__inner">
+    <span class="alerts-bar__label" data-i18n="alerts_label">⚠️ Condiciones:</span>
+    <button class="cond-chip lluvia" data-condition="lluvia">
+      <span class="dot"></span>🌧️ <span data-i18n="lluvia">Lluvia</span>
+    </button>
+    <button class="cond-chip hora_pico" data-condition="hora_pico">
+      <span class="dot"></span>🕐 <span data-i18n="hora_pico">Hora pico</span>
+    </button>
+    <button class="cond-chip paro" data-condition="paro">
+      <span class="dot"></span>🚫 <span data-i18n="paro">Paro / Huelga</span>
+    </button>
+  </div>
+</div>
+
+<!-- ======================================================== MAIN -->
+<main>
+
+  <!-- LEFT: Formulario de búsqueda -->
+  <aside>
+
+    <!-- Tarjeta de búsqueda -->
+    <div class="card">
+      <div class="card-head">
+        <span class="card-head__title">🗺️ <span data-i18n="plan_route">Planificar Ruta</span></span>
+      </div>
+      <div class="card-body">
+
+        <div class="form-group">
+          <label class="form-label" for="origen-input" data-i18n="origin_lbl">Origen</label>
+          <div class="input-wrap">
+            <span class="input-icon">📍</span>
+            <input type="text" id="origen-input" autocomplete="off"
+              placeholder="Selecciona un sector..." data-i18n-ph="select_ph"
+              aria-label="Sector de origen" aria-autocomplete="list" aria-controls="origen-list">
+            <div class="ac-list" id="origen-list" role="listbox"></div>
+          </div>
+        </div>
+
+        <button class="swap-btn" id="swap-btn" aria-label="Intercambiar origen y destino">
+          ⇅ <span data-i18n="swap_lbl">Intercambiar origen/destino</span>
+        </button>
+
+        <div class="form-group">
+          <label class="form-label" for="destino-input" data-i18n="dest_lbl">Destino</label>
+          <div class="input-wrap">
+            <span class="input-icon">🏁</span>
+            <input type="text" id="destino-input" autocomplete="off"
+              placeholder="Selecciona un sector..." data-i18n-ph="select_ph"
+              aria-label="Sector de destino" aria-autocomplete="list" aria-controls="destino-list">
+            <div class="ac-list" id="destino-list" role="listbox"></div>
+          </div>
+        </div>
+
+        <button class="btn-primary" id="search-btn" aria-label="Buscar rutas disponibles">
+          🔍 <span data-i18n="search_btn">Buscar Rutas</span>
+        </button>
+
+      </div>
+    </div>
+
+    <!-- Tarjeta de condiciones activas -->
+    <div class="card" style="margin-top:1rem">
+      <div class="card-head">
+        <span class="card-head__title">⚠️ <span data-i18n="cond_title">Condiciones Activas</span></span>
+      </div>
+      <div class="card-body" id="cond-summary-body">
+        <p style="font-size:.82rem; color:var(--c-muted)" data-i18n="no_cond">
+          Sin condiciones activas. Tiempos y costos normales.
+        </p>
+      </div>
+    </div>
+
+    <!-- Tarjeta de leyenda + reglas de cálculo -->
+    <div class="card" style="margin-top:1rem">
+      <div class="card-head">
+        <span class="card-head__title">🗂️ <span data-i18n="legend_title">Leyenda</span></span>
+      </div>
+      <div class="card-body">
+        <div class="legend-grid">
+          <span class="leg-chip guagua">🚌 <span data-i18n="t_guagua">Guagua</span></span>
+          <span class="leg-chip concho">🚗 <span data-i18n="t_concho">Concho</span></span>
+          <span class="leg-chip carro_publico">🚙 <span data-i18n="t_carro">Carro Público</span></span>
+          <span class="leg-chip motoconcho">🏍️ <span data-i18n="t_moto">Motoconcho</span></span>
+        </div>
+        <div style="margin-top:.85rem; padding:.65rem; background:var(--c-surf2); border-radius:var(--radius-sm); font-size:.72rem; color:var(--c-muted); line-height:1.6">
+          <strong style="color:var(--c-text)" data-i18n="calc_title">Reglas de cálculo:</strong><br>
+          <span data-i18n="calc_rule1">⏱ Tiempo = Σ tramos × (1 + %condición)</span><br>
+          <span data-i18n="calc_rule2">💰 Costo = Σ tramos + Σ extras por condición</span>
+        </div>
+      </div>
+    </div>
+
+  </aside>
+
+  <!-- RIGHT: Panel de resultados -->
+  <section aria-label="Resultados de rutas">
+
+    <div class="card">
+
+      <!-- Pestañas -->
+      <nav class="tabs" role="tablist" aria-label="Vistas disponibles">
+        <button class="tab-btn active" role="tab" aria-selected="true"  data-tab="results">
+          🚌 <span data-i18n="tab_routes">Rutas</span>
+          <span class="tab-count" id="results-count" style="display:none" aria-label="número de rutas">0</span>
+        </button>
+        <button class="tab-btn" role="tab" aria-selected="false" data-tab="map">
+          🗺️ <span data-i18n="tab_map">Mapa</span>
+        </button>
+        <button class="tab-btn" role="tab" aria-selected="false" data-tab="favorites">
+          ⭐ <span data-i18n="tab_favs">Favoritos</span>
+          <span class="tab-count" id="favs-count" aria-label="número de favoritos">0</span>
+        </button>
+      </nav>
+
+      <!-- Pestaña: Rutas -->
+      <div id="tab-results" role="tabpanel" class="card-body">
+        <div id="results-container">
+          <div class="empty-state">
+            <div class="e-icon">🚌</div>
+            <p data-i18n="empty_search">
+              Selecciona origen y destino para ver las rutas disponibles con tiempos, costos y transbordos.
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Pestaña: Mapa -->
+      <div id="tab-map" role="tabpanel" style="display:none">
+        <div class="map-wrap">
+          <svg id="route-map" class="map-svg" viewBox="0 0 520 350"
+            xmlns="http://www.w3.org/2000/svg" role="img"
+            aria-label="Mapa esquemático de sectores y rutas">
+            <text x="260" y="175" text-anchor="middle" fill="#888"
+              font-size="12" font-family="sans-serif">Cargando mapa...</text>
+          </svg>
+        </div>
+        <p class="map-note" data-i18n="map_note">
+          Mapa esquemático — las distancias y posiciones son aproximadas. Haz clic en un nodo para seleccionarlo.
+        </p>
+      </div>
+
+      <!-- Pestaña: Favoritos -->
+      <div id="tab-favorites" role="tabpanel" class="card-body" style="display:none">
+        <div id="favs-container">
+          <div class="empty-state">
+            <div class="e-icon">⭐</div>
+            <p data-i18n="empty_favs">No tienes rutas favoritas guardadas. Busca una ruta y guárdala con ⭐.</p>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+</main>
+
+<!-- ======================================================== FOOTER -->
+<footer>
+  <p>
+    <strong>GuaguaTime RD</strong> 🇩🇴 —
+    <span data-i18n="footer1">Simulador educativo de transporte público dominicano.</span>
+  </p>
+  <p style="margin-top:.25rem" data-i18n="footer2">
+    Tiempos y costos son estimados. No representa horarios ni tarifas oficiales.
+  </p>
+</footer>
+
+<!-- Script principal — defer para no bloquear el parse del HTML -->
+<script src="app.js" defer></script>
+
+</body>
+</html>
